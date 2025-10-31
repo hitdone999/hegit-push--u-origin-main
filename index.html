@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar - Premium Landing Page</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 
+      Load 3D Libraries in the <head>
+      This makes them available as global variables (THREE, OrbitControls)
+      which is simpler for a local file and fixes the module error.
+    -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a1a; /* Dark navy background */
+            color: #e0e0e0;
+        }
+        /* Style for the 3D canvas container */
+        #canvas-container {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            cursor: grab;
+        }
+        #canvas-container:active {
+            cursor: grabbing;
+        }
+        /* Custom gradient for hero */
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(19, 19, 48, 0.9) 0%, #0a0a1a 70%);
+        }
+        /* Custom gradient for buttons */
+        .btn-primary {
+            @apply px-6 py-3 rounded-lg font-semibold text-white bg-blue-600 hover:bg-blue-700 transition duration-300 shadow-lg shadow-blue-500/30;
+        }
+        .btn-secondary {
+            @apply px-6 py-3 rounded-lg font-semibold text-white bg-gray-700 hover:bg-gray-600 transition duration-300;
+        }
+        /* Pricing card hover effect */
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: #3b82f6; /* Blue-500 */
+        }
+    </style>
+    <!-- Configure Tailwind for 'Inter' font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white">
+                Stellar<span class="text-blue-500">.</span>
+            </a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#features" class="text-gray-300 hover:text-white transition">Features</a>
+                <a href="#pricing" class="text-gray-300 hover:text-white transition">Pricing</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition">Contact</a>
+                <button class="px-5 py-2 rounded-lg font-medium text-white bg-blue-600 hover:bg-blue-700 transition duration-300">Get Started</button>
+            </div>
+            <!-- Mobile Menu Button (simple) -->
+            <div class="md:hidden">
+                <button class="text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="relative pt-32 pb-16 md:pt-48 md:pb-24 hero-gradient overflow-hidden">
+            <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Left: Text Content -->
+                <div class="text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-6">
+                        Unlock the Next Dimension of
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">Your Business</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-lg mx-auto md:mx-0">
+                        Our revolutionary platform leverages 3D visualization and AI-driven insights to help you convert more customers and grow your brand.
+                    </p>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <button class="btn-primary">Request a Demo</button>
+                        <button class="btn-secondary">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Right: 3D Animation Container -->
+                <div id="canvas-container" class="relative z-10">
+                    <!-- The 3D canvas will be injected here by three.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 bg-gray-900/50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Why Choose Stellar?</h2>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">Everything you need to outperform the competition and amaze your customers.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-xl">
+                        <div class="mb-4">
+                            <!-- Inline SVG Icon -->
+                            <svg class="h-12 w-12 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 3.104l-7.5 10.5a1.5 1.5 0 001.275 2.396h15a1.5 1.5 0 001.275-2.396l-7.5-10.5a1.5 1.5 0 00-2.55 0zM12 21a9 9 0 100-18 9 9 0 000 18z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Immersive 3D Models</h3>
+                        <p class="text-gray-400">Engage your audience with stunning, interactive 3D product visualizations that work on any device.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-xl">
+                        <div class="mb-4">
+                            <!-- Inline SVG Icon -->
+                            <svg class="h-12 w-12 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-white mb-3">AI-Powered Analytics</h3>
+                        <p class="text-gray-400">Understand user behavior with our deep-learning engine that provides actionable conversion insights.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-xl">
+                        <div class="mb-4">
+                            <!-- Inline SVG Icon -->
+                            <svg class="h-12 w-12 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Ironclad Security</h3>
+                        <p class="text-gray-400">Protect your data and your customers with our enterprise-grade, end-to-end encryption.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Flexible Pricing for Teams of All Sizes</h2>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">Choose the plan that's right for you. No hidden fees, ever.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <!-- Pricing Card 1: Starter -->
+                    <div class="pricing-card border-2 border-gray-700 bg-gray-800/50 p-8 rounded-2xl shadow-lg transition duration-300">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Starter</h3>
+                        <p class="text-5xl font-extrabold text-white mb-4">$49<span class="text-lg font-normal text-gray-400">/mo</span></p>
+                        <p class="text-gray-400 mb-6">Perfect for individuals and small projects getting started.</p>
+                        <ul class="space-y-3 text-gray-300 mb-8">
+                            <li class="flex items-center"><svg class="h-5 w-5 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>10 3D Models</li>
+                            <li class="flex items-center"><svg class="h-5 w-5 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Basic Analytics</li>
+                            <li class="flex items-center"><svg class="h-5 w-5 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Community Support</li>
+                        </ul>
+                        <button class="w-full btn-secondary">Get Started</button>
+                    </div>
+                    <!-- Pricing Card 2: Pro (Highlighted) -->
+                    <div class="pricing-card border-2 border-blue-500 bg-gray-800/50 p-8 rounded-2xl shadow-2xl shadow-blue-500/30 transition duration-300 relative">
+                        <span class="absolute top-0 -mt-3 bg-blue-500 text-white text-sm font-bold px-4 py-1 rounded-full">Most Popular</span>
+                        <h3 class="text-2xl font-semibold text-white mb-4">Pro</h3>
+                        <p class="text-5xl font-extrabold text-white mb-4">$199<span class="text-lg font-normal text-gray-400">/mo</span></p>
+                        <p class="text-gray-400 mb-6">For growing businesses that need advanced features.</p>
+                        <ul class="space-y-3 text-gray-300 mb-8">
+                            <li class="flex items-center"><svg class="h-5 w-5 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Unlimited 3D Models</li>
+                            <li class="flex items-center"><svg class="h-5 w-5 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>AI Analytics Suite</li>
+                            <li class="flex items-center"><svg class="h-5 w-5 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Priority Support</li>
+                        </ul>
+                        <button class="w-full btn-primary">Choose Pro</button>
+                    </div>
+                    <!-- Pricing Card 3: Enterprise -->
+                    <div class="pricing-card border-2 border-gray-700 bg-gray-800/50 p-8 rounded-2xl shadow-lg transition duration-300">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Enterprise</h3>
+                        <p class="text-5xl font-extrabold text-white mb-4">Custom</p>
+                        <p class="text-gray-400 mb-6">Tailored solutions for large-scale enterprise needs.</p>
+                        <ul class="space-y-3 text-gray-300 mb-8">
+                            <li class="flex items-center"><svg class="h-5 w-5 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Dedicated Infrastructure</li>
+                            <li class="flex items-center"><svg class="h-5 w-5 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Custom Integrations</li>
+                            <li class="flex items-center"><svg class="h-5 w-5 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>24/7/365 Support</li>
+                        </ul>
+                        <button class="w-full btn-secondary">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-gray-900/50">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Get in Touch</h2>
+                    <p class="text-lg text-gray-400">Have questions? We'd love to hear from you. Fill out the form below to start the conversation.</p>
+                </div>
+                <form class="bg-gray-800 p-8 rounded-2xl shadow-xl space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+                        <input type="text" id="name" class="w-full p-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-blue-500 focus:ring-blue-500 outline-none" placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                        <input type="email" id="email" class="w-full p-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-blue-500 focus:ring-blue-500 outline-none" placeholder="you@company.com">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                        <textarea id="message" rows="5" class="w-full p-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-blue-500 focus:ring-blue-500 outline-none" placeholder="Your message..."></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn-primary w-full md:w-auto">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-gray-900">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <p>&copy; 2025 Stellar. All rights reserved. Built with a vibe.</p>
+        </div>
+    </footer>
+
+    <!--
+    ============================================================
+    THREE.JS SCRIPT (FIXED)
+    This script creates the interactive 3D animation.
+    It uses the global THREE and OrbitControls objects
+    loaded in the <head> of the document.
+    ============================================================
+    -->
+    <script>
+        // No "type=module" or "imports" needed.
+        // We are using the scripts we loaded in the <head>.
+
+        let scene, camera, renderer, controls, mesh;
+
+        const container = document.getElementById('canvas-container');
+
+        function init() {
+            // Scene
+            scene = new THREE.Scene();
+
+            // Camera
+            const fov = 75;
+            const aspect = container.clientWidth / container.clientHeight;
+            const near = 0.1;
+            const far = 1000;
+            camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
+            camera.position.z = 3.5;
+
+            // Renderer
+            renderer = new THREE.WebGLRenderer({
+                antialias: true,
+                alpha: true // Make it transparent
+            });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Lights
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+
+            const pointLight = new THREE.PointLight(0x8a2be2, 1.5); // Purple light
+            pointLight.position.set(5, 5, 5);
+            scene.add(pointLight);
+            
+            // FIX: Removed the extra "." before "new"
+            const pointLight2 = new THREE.PointLight(0x3b82f6, 1.5); // Blue light
+            pointLight2.position.set(-5, -5, -5);
+            scene.add(pointLight2);
+
+            // 3D Object (Torus Knot)
+            const geometry = new THREE.TorusKnotGeometry(1.2, 0.35, 100, 16);
+            const material = new THREE.MeshStandardMaterial({
+                color: 0xffffff,
+                metalness: 0.9,
+                roughness: 0.1,
+            });
+            mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            // Controls (Use the global THREE.OrbitControls)
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.enableZoom = false; // Disable zooming
+            controls.autoRotate = true; // Auto-rotate
+            controls.autoRotateSpeed = 2.0;
+
+            // Handle window resize
+            window.addEventListener('resize', onWindowResize, false);
+        }
+
+        function onWindowResize() {
+            // FIX: Changed "ClickHeight" to "clientHeight"
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // This tells the controls to update (for damping and auto-rotate)
+            controls.update(); 
+            
+            renderer.render(scene, camera);
+        }
+
+        // Start everything
+        init();
+        animate();
+    </script>
+
+</body>
+</html>
